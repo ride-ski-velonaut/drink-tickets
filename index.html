@@ -267,7 +267,7 @@ details[open] summary{margin-bottom:10px}
     </details>
   </section>
 
-  <p class="foot">Drink Tickets v5 · Dec 17 · history stays on this phone</p>
+  <p class="foot">Drink Tickets v5.1 · Dec 17 · history stays on this phone</p>
 </div>
 
 <script>
@@ -337,7 +337,12 @@ details[open] summary{margin-bottom:10px}
   function fresh(){ const t = now(); return {model:'refill', budget:S.budget, cap:S.cap, limit:S.limit, offset:S.offset || 0, sample:false, base:{t, bal:S.cap}, pulls:[]}; }
 
   // ---- Engine ----
+  // Refills are whole quarter-pours. Each day earns allowance×4/7 quarters; the whole
+  // part is credited and the remainder carries to the next day, so 8 a week arrives as
+  // 1, 1¼, 1, 1¼, 1, 1¼, 1¼ (exactly 8). Counted in sevenths of a quarter to stay exact.
+  // At an allowance of 7 every refill is exactly 1 and the carry is always zero.
   const rate = () => S.budget / 7;
+  function nextRefill(acc){ acc += S.budget * 4; return {add: Math.floor(acc / 7) / 4, acc: acc % 7}; }
   function refillsBetween(a, b){            // every 5 PM strictly after a, up to and including b
     const out = [], d = new Date(a); d.setHours(REFILL_HOUR, 0, 0, 0);
     if (d.getTime() <= a) d.setDate(d.getDate() + 1);
@@ -345,19 +350,26 @@ details[open] summary{margin-bottom:10px}
     return out;
   }
   const counts = p => typeof p.c === 'number' && p.c >= S.base.t;
-  const refill = bal => bal < S.cap - EPS ? Math.min(S.cap, bal + rate()) : bal;
-  function balanceAt(T){
+  const capped = (bal, add) => bal < S.cap - EPS ? Math.min(S.cap, bal + add) : bal;
+  function stateAt(T){                      // {bal, acc}: balance and quarter carry at time T
     const ev = refillsBetween(S.base.t, T).map(t => ({t, r:1}));
     for (const p of S.pulls) if (counts(p)){ const at = Math.max(p.t, S.base.t); if (at <= T) ev.push({t:at, r:0, amt:p.amt}); }
     ev.sort((a, b) => a.t - b.t || b.r - a.r);
-    let bal = S.base.bal;
-    for (const e of ev) bal = e.r ? refill(bal) : bal - e.amt;
-    return bal;
+    let bal = S.base.bal, acc = 0;
+    for (const e of ev){
+      if (e.r){ const n = nextRefill(acc); acc = n.acc; bal = capped(bal, n.add); }
+      else bal -= e.amt;
+    }
+    return {bal, acc};
   }
-  const balance = () => balanceAt(now());
+  const balance = () => stateAt(now()).bal;
   function projection(days){                // refills from now, assuming no new pours
-    let bal = balance(); const out = [];
-    for (const t of refillsBetween(now(), now() + days*DAY)){ const before = bal; bal = refill(bal); out.push({t, add: bal - before, bal}); }
+    let {bal, acc} = stateAt(now()); const out = [];
+    for (const t of refillsBetween(now(), now() + days*DAY)){
+      const n = nextRefill(acc); acc = n.acc;
+      const before = bal; bal = capped(bal, n.add);
+      out.push({t, add: bal - before, earned: n.add, bal});
+    }
     return out;
   }
   function reachAt(x){                      // first time the balance is at least x, with no new pours
@@ -485,7 +497,9 @@ details[open] summary{margin-bottom:10px}
     }).join('') : '<li><p class="empty">No pours in the last two weeks.</p></li>';
 
     $('budOut').textContent = S.budget;
-    $('budHint').textContent = `${fmt(rate())} ${pl(rate())} a day · ≈ ${(S.budget*1.95).toFixed(1)} UK units a week`;
+    const q = Math.floor(S.budget*4/7), extra = (S.budget*4) % 7;
+    const daily = extra ? `${fmt((q+1)/4)} on ${extra} days and ${fmt(q/4)} on ${7-extra} each week` : `${fmt(q/4)} ${pl(q/4)} a day`;
+    $('budHint').textContent = `${daily} · ≈ ${(S.budget*1.95).toFixed(1)} UK units a week`;
     $('capOut').textContent = S.cap;
     $('limOut').textContent = S.limit;
   }
