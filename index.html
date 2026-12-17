@@ -18,97 +18,90 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap"></noscript>
 <style>
-/* Layout: one narrow column, like a ticket booth window. Balance on top, the pull action under it, the ledger below. */
+/* Layout: one narrow column. Balance and number line on top, the pour action under it, history below. */
 :root{
   --bg:#EEF1F5; --surface:#FFFFFF; --ink:#1B2331; --muted:#5A6476; --line:#D6DCE5;
-  --ticket:#E6A83A; --ticket-deep:#C98A1E; --ticket-ink:#33240A; --ticket-empty:#E2E6EC;
-  --social:#3E8E9E; --social-deep:#2F7383; --social-ink:#FFFFFF;
-  --ok:#2D7A57; --ok-bg:#E4F2EA; --no:#A93838; --no-bg:#F7E6E5; --warn-bg:#FFF4DB;
+  --amber:#E6A83A; --amber-deep:#C98A1E; --amber-ink:#33240A; --track:#DDE2E9;
+  --ok:#2D7A57; --ok-bg:#E4F2EA; --no:#A93838; --no-bg:#F7E6E5; --red:#C24A43; --warn-bg:#FFF4DB;
   --display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body:"Public Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#111620; --surface:#1A212D; --ink:#E7EBF1; --muted:#97A1B2; --line:#2B3443;
-  --ticket:#E9B24D; --ticket-deep:#C9922C; --ticket-ink:#2A1D05; --ticket-empty:#262E3B;
-  --social:#5FB3C2; --social-deep:#4A9AAA; --social-ink:#0E1C20;
-  --ok:#62C394; --ok-bg:#16291F; --no:#F0837A; --no-bg:#2D1A1A; --warn-bg:#2B2414;
+  --amber:#E9B24D; --amber-deep:#C9922C; --amber-ink:#2A1D05; --track:#2A3240;
+  --ok:#62C394; --ok-bg:#16291F; --no:#F0837A; --no-bg:#2D1A1A; --red:#E0675E; --warn-bg:#2B2414;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#111620; --surface:#1A212D; --ink:#E7EBF1; --muted:#97A1B2; --line:#2B3443;
-  --ticket:#E9B24D; --ticket-deep:#C9922C; --ticket-ink:#2A1D05; --ticket-empty:#262E3B;
-  --social:#5FB3C2; --social-deep:#4A9AAA; --social-ink:#0E1C20;
-  --ok:#62C394; --ok-bg:#16291F; --no:#F0837A; --no-bg:#2D1A1A; --warn-bg:#2B2414;
+  --amber:#E9B24D; --amber-deep:#C9922C; --amber-ink:#2A1D05; --track:#2A3240;
+  --ok:#62C394; --ok-bg:#16291F; --no:#F0837A; --no-bg:#2D1A1A; --red:#E0675E; --warn-bg:#2B2414;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-body{margin:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-top:calc(20px + env(safe-area-inset-top, 0px));padding-bottom:calc(48px + env(safe-area-inset-bottom, 0px))}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-top:calc(20px + env(safe-area-inset-top, 0px));padding-bottom:calc(48px + env(safe-area-inset-bottom, 0px))}
 .wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 h1,h2{margin:0;text-wrap:balance}
 h2{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--ticket-deep);outline-offset:2px}
+:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
 
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .brand{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
 .top .mono{font-size:12px;color:var(--muted)}
-
 .banner{background:var(--warn-bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
 .banner button{background:none;border:1px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.clock{background:var(--warn-bg);border-radius:8px;padding:8px 10px;font-size:13px}
 
 /* Balance */
-.balance{display:flex;flex-direction:column;gap:12px}
+.balance{display:flex;flex-direction:column;gap:14px}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .big .n{font-family:var(--display);font-weight:800;font-size:88px;line-height:.85;font-variant-numeric:tabular-nums}
-.big .n.neg{color:var(--no)}
+.big .n.neg{color:var(--red)}
 .big .lbl{font-size:17px;font-weight:600}
-.big .of{font-size:13px;color:var(--muted);width:100%}
-.next{font-size:13.5px;color:var(--muted)}
-.next b{color:var(--ink);font-weight:600}
+.big .sub{font-size:13px;color:var(--muted);width:100%}
 
-.roll{display:flex;flex-wrap:wrap;gap:6px}
-.tk{position:relative;width:52px;height:30px;border-radius:3px;background:var(--ticket-empty);overflow:hidden;
-  -webkit-mask:radial-gradient(circle 5px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 5px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat}
-.tk::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--f) * 100%);background:var(--ticket);transition:width .35s ease}
-.tk span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--muted)}
-.tk.full span,.tk.part span{color:var(--ticket-ink)}
-
-/* Pull */
-.pull{display:flex;flex-direction:column;gap:10px}
-.primary{width:100%;border:0;border-radius:6px;background:var(--ticket);color:var(--ticket-ink);padding:18px 16px;
-  font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.05em;text-transform:uppercase;
-  -webkit-mask:radial-gradient(circle 10px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 10px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat}
-.primary:active{background:var(--ticket-deep)}
-.primary.social{background:var(--social);color:var(--social-ink);padding:12px 16px;font-size:22px}
-.primary.social:active{background:var(--social-deep)}
-.primary.social.spent{opacity:.55}
-.tier{padding:12px}
-.tier .amtbig{font-family:var(--display);font-weight:800;font-size:30px;line-height:1}
-.tier .ex{font-size:12.5px;color:var(--muted);line-height:1.35}
+/* Number line: borrow limit on the left, zero in the middle, savings cap on the right */
+.line{position:relative;height:64px;margin:0 6px}
+.line .track{position:absolute;left:0;right:0;top:20px;height:8px;border-radius:4px;background:var(--track)}
+.line .fill{position:absolute;top:20px;height:8px;border-radius:4px;transition:left .35s ease,width .35s ease}
+.line .fill.pos{background:var(--amber)}
+.line .fill.neg{background:var(--red)}
+.line .zero{position:absolute;top:10px;width:2px;height:28px;margin-left:-1px;background:var(--ink)}
+.line .tick{position:absolute;top:32px;width:1px;height:6px;background:var(--muted);margin-left:-.5px}
+.line .tl{position:absolute;top:40px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--muted)}
+.line .tl.z{color:var(--ink);font-weight:500}
+.line .dot{position:absolute;top:14px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--surface);border:3px solid var(--ink);transition:left .35s ease}
+.line .dot.past{border-style:dashed}
+.ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:-6px;gap:12px}
 .nextbtn{background:none;border:0;padding:0;text-align:left;font-size:13.5px;color:var(--muted);text-decoration:underline dotted;text-underline-offset:4px}
 .nextbtn b{color:var(--ink);font-weight:600}
+.next{font-size:13.5px;color:var(--muted)}
 .sched{list-style:none;margin:0;padding:10px 12px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .sched li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}
 .sched li:first-child{border-top:0}
-.sched .q{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.sched .zero{color:var(--muted)}
+.sched .q{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
 .sched .note{font-size:12px;color:var(--muted);border-top:0;padding-top:8px}
+
+/* Pour */
+.pull{display:flex;flex-direction:column;gap:10px}
+.primary{width:100%;border:0;border-radius:12px;background:var(--amber);color:var(--amber-ink);padding:18px 16px;
+  font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.05em;text-transform:uppercase}
+.primary:active{background:var(--amber-deep)}
 .primary small{display:block;font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.02em;text-transform:none;opacity:.8}
-.secondary{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-weight:600;font-size:14.5px;text-align:left;display:flex;justify-content:space-between;align-items:center}
 .picker{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.drink{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
-.drink b{font-weight:600;font-size:14px;line-height:1.25}
-.drink .mono{font-size:12px;color:var(--muted)}
-.drink.nofit{opacity:.5}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tier .amtbig{font-family:var(--display);font-weight:800;font-size:30px;line-height:1}
+.tier .ex{font-size:12.5px;color:var(--muted);line-height:1.35}
+.tier.nofit{opacity:.5}
 @media (max-width:360px){.picker{grid-template-columns:1fr}}
 
 /* Verdict */
@@ -122,7 +115,7 @@ button{cursor:pointer}
 .verdict .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .link{background:none;border:0;padding:0;font-weight:600;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
 
-/* Ledger */
+/* Cards and history */
 section.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .ledger{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .ledger li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
@@ -134,35 +127,31 @@ section.card{background:var(--surface);border:1px solid var(--line);border-radiu
 .ledger .x.arm{border-color:var(--no);color:var(--no)}
 .tag{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:6px;color:var(--muted);font-weight:400}
 .empty{font-size:13.5px;color:var(--muted);margin:0}
-.past li{opacity:.6}
 
 details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";font-family:var(--mono);color:var(--muted)}
 details[open] summary::after{content:"−"}
 details[open] summary{margin-bottom:10px}
-.form{display:flex;flex-direction:column;gap:10px}
+.form{display:flex;flex-direction:column;gap:12px}
 .field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.field > label{font-size:12.5px;font-weight:600;color:var(--muted)}
 .field input,.field select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
 .btn.danger{background:none;color:var(--no);border:1px solid var(--no)}
-.hint{font-size:12.5px;color:var(--muted);margin:0}
-.stepper{display:flex;align-items:center;gap:10px}
+.stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .stepper button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:20px;font-weight:600}
 .stepper output{font-family:var(--display);font-weight:800;font-size:34px;min-width:44px;text-align:center}
-.clock{background:var(--warn-bg);border-radius:8px;padding:8px 10px;font-size:13px}
 .table{width:100%;border-collapse:collapse;font-size:13px}
 .table td{padding:5px 0;border-top:1px dashed var(--line)}
-.table td:last-child{text-align:right;font-family:var(--mono)}
+.table td:last-child{text-align:right;font-family:var(--mono);padding-left:12px}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin:0}
-@media (prefers-reduced-motion:reduce){.tk::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.line .fill,.line .dot{transition:none}}
 </style>
 </head>
 <body>
-
 <div class="wrap">
   <header class="top">
     <h1 class="brand">Drink Tickets</h1>
@@ -171,42 +160,44 @@ details[open] summary{margin-bottom:10px}
 
   <div class="banner" id="sampleBanner" hidden>
     <span>This is a sample week so you can see how it works.</span>
-    <button id="startFresh" type="button">Start my own roll</button>
+    <button id="startFresh" type="button">Start my own</button>
   </div>
 
   <div class="clock" id="clockBanner" hidden></div>
 
   <section class="balance" aria-live="polite">
     <div class="big">
-      <span class="n" id="availN">7</span>
-      <span class="lbl" id="availLbl">pours left</span>
-      <span class="of" id="availOf"></span>
+      <span class="n" id="balN">0</span>
+      <span class="lbl" id="balLbl">in the bank</span>
+      <span class="sub" id="balSub"></span>
     </div>
-    <div class="roll" id="roll" aria-hidden="true"></div>
+    <div>
+      <div class="line" id="line" aria-hidden="true"></div>
+      <div class="ends"><span id="endL"></span><span id="endR"></span></div>
+    </div>
     <div class="next" id="nextLbl"></div>
     <ul class="sched" id="sched" hidden></ul>
   </section>
 
   <div class="pull">
-    <button class="primary" id="pullOne" type="button" aria-expanded="false" aria-controls="picker">Pull a pour<small>Choose a size</small></button>
+    <button class="primary" id="pourBtn" type="button" aria-expanded="false" aria-controls="picker">Take a pour<small>Choose a size</small></button>
     <div class="picker" id="picker" hidden></div>
-    <button class="primary social" id="socialBtn" type="button">Social pour<small id="socialSub"></small></button>
   </div>
 
   <div id="verdict" hidden></div>
 
   <section class="card">
-    <h2>Out on loan</h2>
-    <ul class="ledger" id="active"></ul>
+    <h2>Last two weeks</h2>
+    <ul class="ledger" id="history"></ul>
   </section>
 
   <section class="card">
     <details id="lateBox">
       <summary>Log one I already had</summary>
       <form class="form" id="lateForm">
-        <div class="field"><label for="lateDrink">Drink</label><select id="lateDrink"></select></div>
+        <div class="field"><label for="lateDrink">Size</label><select id="lateDrink"></select></div>
         <div class="field"><label for="lateWhen">When</label><input id="lateWhen" type="datetime-local"></div>
-        <p class="hint">Logged drinks always count, even past your limit. Tickets come back at 5 PM, seven days after the day you enter.</p>
+        <p class="hint">Logged drinks always count, even past your borrow limit.</p>
         <div class="btnrow"><button class="btn" type="submit">Log it</button></div>
       </form>
     </details>
@@ -219,20 +210,39 @@ details[open] summary{margin-bottom:10px}
         <div class="field">
           <label>Weekly allowance</label>
           <div class="stepper">
-            <button type="button" id="budDown" aria-label="Fewer pours">−</button>
+            <button type="button" data-step="budget:-1" aria-label="Lower allowance">−</button>
             <output id="budOut">7</output>
-            <button type="button" id="budUp" aria-label="More pours">+</button>
-            <span class="hint" id="budUnits"></span>
+            <button type="button" data-step="budget:1" aria-label="Raise allowance">+</button>
+            <span class="hint" id="budHint"></span>
           </div>
-          <p class="hint">Default is 7 pours, about 14 UK units. One pour is 0.66 oz of alcohol, or 1.95 UK units.</p>
+          <p class="hint">Default is 7 pours, about 14 UK units. One pour is 0.66 oz of alcohol, or 1.95 UK units. Your bank refills by one day's share every day at 5 PM.</p>
         </div>
+        <div class="field">
+          <label>Savings cap</label>
+          <div class="stepper">
+            <button type="button" data-step="cap:-1" aria-label="Lower savings cap">−</button>
+            <output id="capOut">4</output>
+            <button type="button" data-step="cap:1" aria-label="Raise savings cap">+</button>
+          </div>
+          <p class="hint">The most you can bank. A refill that would go past it is skipped.</p>
+        </div>
+        <div class="field">
+          <label>Borrow limit</label>
+          <div class="stepper">
+            <button type="button" data-step="limit:-1" aria-label="Lower borrow limit">−</button>
+            <output id="limOut">2</output>
+            <button type="button" data-step="limit:1" aria-label="Raise borrow limit">+</button>
+          </div>
+          <p class="hint">How far below zero a pour can take you. Refills pay it back first.</p>
+        </div>
+        <p class="hint">Setting changes apply from now on. Your balance stays where it is.</p>
         <div class="field">
           <label>Price list</label>
           <table class="table" id="valTable"></table>
         </div>
         <div class="field">
           <label>Test clock</label>
-          <p class="hint">Skip ahead to watch pours come back without waiting a week.</p>
+          <p class="hint">Skip ahead to watch refills arrive without waiting.</p>
           <div class="btnrow">
             <button class="btn ghost" type="button" data-skip="3600000">+1 hour</button>
             <button class="btn ghost" type="button" data-skip="86400000">+1 day</button>
@@ -257,25 +267,19 @@ details[open] summary{margin-bottom:10px}
     </details>
   </section>
 
-  <section class="card" id="pastCard" hidden>
-    <h2>Returned to the roll</h2>
-    <ul class="ledger past" id="past"></ul>
-  </section>
-
-  <p class="foot">Drink Tickets v4 · Nov 20 · history stays on this phone</p>
+  <p class="foot">Drink Tickets v5 · Dec 17 · history stays on this phone</p>
 </div>
 
 <script>
 (() => {
-  // The price list: what the Pull button offers.
+  // ---- Price list (what the pour button offers) ----
   const TIERS = [
     {k:'p100', amt:1,    ex:'12 oz beer, 5 oz wine, 1.5 oz spirit'},
     {k:'p125', amt:1.25, ex:'16 oz up to 5.5%, 2 oz cocktail'},
     {k:'p150', amt:1.5,  ex:'8 oz wine, 16 oz at 6–6.5%'},
     {k:'p175', amt:1.75, ex:'16 oz at 7% or more, cocktail over 2 oz'},
   ];
-  // Drink entries from v1–v3. Never offered again, but kept so existing history
-  // still reads, displays and counts exactly as it was recorded. Do not delete.
+  // Entries from v1–v4. Never offered again, but kept so old history still reads. Do not delete.
   const LEGACY = [
     {k:'beer12', name:'12 oz beer, 5.5%', amt:1},
     {k:'wine5',  name:'5 oz wine, 12%', amt:1},
@@ -284,228 +288,217 @@ details[open] summary{margin-bottom:10px}
     {k:'cocktail', name:'Cocktail, 2 oz spirit', amt:1.25},
     {k:'wine8',  name:'8 oz wine, 12%', amt:1.5},
     {k:'ipa16',  name:'16 oz IPA, 7%', amt:1.75},
+    {k:'social', name:'Social pour', amt:0},
   ];
-  const SOCIAL = {k:'social', amt:0};
-  const SOCIAL_LIMIT = 3;
-  const byK = Object.fromEntries([...TIERS, ...LEGACY, SOCIAL].map(d => [d.k, d]));
+  const byK = Object.fromEntries([...TIERS, ...LEGACY].map(d => [d.k, d]));
   const KEY = 'drink-tickets-v1';  // storage name: never change it, or existing history is orphaned
-  const EPS = 1e-9;
+  const EPS = 1e-9, DAY = 864e5, REFILL_HOUR = 17;
+  const DEFAULT_CAP = 4, DEFAULT_LIMIT = 2;
 
+  /* ---- Data model (v5) ----
+     S.pulls   every pour ever logged, never rewritten. New ones carry c (when it was entered).
+     S.base    {t, bal}: the balance at a known moment. Pours entered after base.t count from there.
+     S.cap / S.limit / S.budget   savings cap, borrow limit, weekly allowance.
+     The balance is base.bal, plus a refill of budget/7 at every 5 PM after base.t
+     (skipped above the cap), minus every pour entered since base.t. */
   let S = load();
-  let lastPullId = null;
-  let armed = null;
+  let lastPullId = null, armed = null;
+  const now = () => Date.now() + (S.offset || 0);
 
   function load(){
-    try{
-      const raw = localStorage.getItem(KEY);
-      if (raw){ const s = JSON.parse(raw); if (s && Array.isArray(s.pulls)) return s; }
-    }catch(e){}
-    return sampleState();
+    let s = null;
+    try{ const raw = localStorage.getItem(KEY); if (raw){ const x = JSON.parse(raw); if (x && Array.isArray(x.pulls)) s = x; } }catch(e){}
+    if (!s) return sampleState();
+    if (migrate(s)) persist(s);
+    return s;
   }
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-  function sampleState(){
-    const n = Date.now(), H = 3600e3, D = 24*H;
-    const mk = (k, ago) => ({id: uid(), t: n - ago, k, amt: byK[k].amt, sample: true});
-    return {budget:7, offset:0, sample:true, pulls:[
-      mk('p100', 6*D + 3*H), mk('p150', 4*D + 2*H), mk('social', 3*D), mk('p175', 2*D + 5*H), mk('p100', 1*D + 1*H)
-    ]};
-  }
+  function persist(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  function save(){ persist(S); }
   function uid(){ return Math.random().toString(36).slice(2, 10); }
 
-  // Engine
-  const now = () => Date.now() + (S.offset || 0);
-  // A ticket comes back at 5 PM on the same weekday next week. Pulls between
-  // midnight and 4 AM count as the night before. Computed from the stored
-  // timestamp, so changing this rule never alters saved history.
-  const DAY_STARTS = 4, RETURN_HOUR = 17;
-  function returnAt(t){
-    const d = new Date(t);
-    if (d.getHours() < DAY_STARTS) d.setDate(d.getDate() - 1);
-    d.setDate(d.getDate() + 7);
-    d.setHours(RETURN_HOUR, 0, 0, 0);
-    return d.getTime();
+  // v1–v4 to v5: start the refill model from the balance the old rules give right now.
+  // Old entries are untouched; they are already reflected in that starting balance.
+  function legacyReturnAt(t){ const d = new Date(t); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setDate(d.getDate() + 7); d.setHours(17, 0, 0, 0); return d.getTime(); }
+  function migrate(s){
+    if (s.model === 'refill') return false;
+    const t = Date.now() + (s.offset || 0);
+    const out = s.pulls.filter(p => p.t <= t && legacyReturnAt(p.t) > t).reduce((a, p) => a + (p.amt || 0), 0);
+    s.budget = s.budget || 7;
+    s.base = {t, bal: s.budget - out};
+    s.cap = DEFAULT_CAP; s.limit = DEFAULT_LIMIT; s.model = 'refill'; s.migratedAt = t;
+    return true;
   }
-  function active(){ const n = now(); return S.pulls.filter(p => p.t <= n && returnAt(p.t) > n).sort((a,b) => returnAt(a.t) - returnAt(b.t) || a.t - b.t); }
-  const socialsOut = () => active().filter(p => p.k === 'social');
-  const socialsLeft = () => SOCIAL_LIMIT - socialsOut().length;
-  function available(){ return S.budget - active().reduce((s,p) => s + p.amt, 0); }
-  function fitsAt(amt){
-    let avail = available();
-    if (avail + EPS >= amt) return now();
-    for (const p of active()){ avail += p.amt; if (avail + EPS >= amt) return returnAt(p.t); }
-    return null; // more than the whole allowance
+  function sampleState(){
+    const n = Date.now(), H = 3600e3;
+    const mk = (k, ago) => ({id: uid(), t: n - ago, c: n - ago, k, amt: byK[k].amt, sample: true});
+    return {model:'refill', budget:7, cap:DEFAULT_CAP, limit:DEFAULT_LIMIT, offset:0, sample:true,
+      base:{t: n - 4*DAY, bal: 2}, pulls:[mk('p100', 3*DAY + 2*H), mk('p150', 2*DAY + 3*H), mk('p175', 2*DAY + H), mk('p125', 20*H)]};
   }
+  function fresh(){ const t = now(); return {model:'refill', budget:S.budget, cap:S.cap, limit:S.limit, offset:S.offset || 0, sample:false, base:{t, bal:S.cap}, pulls:[]}; }
 
-  // Formatting
+  // ---- Engine ----
+  const rate = () => S.budget / 7;
+  function refillsBetween(a, b){            // every 5 PM strictly after a, up to and including b
+    const out = [], d = new Date(a); d.setHours(REFILL_HOUR, 0, 0, 0);
+    if (d.getTime() <= a) d.setDate(d.getDate() + 1);
+    while (d.getTime() <= b){ out.push(d.getTime()); d.setDate(d.getDate() + 1); }
+    return out;
+  }
+  const counts = p => typeof p.c === 'number' && p.c >= S.base.t;
+  const refill = bal => bal < S.cap - EPS ? Math.min(S.cap, bal + rate()) : bal;
+  function balanceAt(T){
+    const ev = refillsBetween(S.base.t, T).map(t => ({t, r:1}));
+    for (const p of S.pulls) if (counts(p)){ const at = Math.max(p.t, S.base.t); if (at <= T) ev.push({t:at, r:0, amt:p.amt}); }
+    ev.sort((a, b) => a.t - b.t || b.r - a.r);
+    let bal = S.base.bal;
+    for (const e of ev) bal = e.r ? refill(bal) : bal - e.amt;
+    return bal;
+  }
+  const balance = () => balanceAt(now());
+  function projection(days){                // refills from now, assuming no new pours
+    let bal = balance(); const out = [];
+    for (const t of refillsBetween(now(), now() + days*DAY)){ const before = bal; bal = refill(bal); out.push({t, add: bal - before, bal}); }
+    return out;
+  }
+  function reachAt(x){                      // first time the balance is at least x, with no new pours
+    if (balance() + EPS >= x) return now();
+    const hit = projection(60).find(r => r.bal + EPS >= x);
+    return hit ? hit.t : null;
+  }
+  const fitsAt = amt => reachAt(amt - S.limit);
+
+  // ---- Formatting ----
   function fmt(x){
-    const neg = x < -EPS; let a = Math.abs(Math.round(x*4)/4);
+    const neg = x < -EPS; const a = Math.abs(Math.round(x*4)/4);
     const w = Math.floor(a + EPS), f = Math.round((a - w)*4);
     const fr = ['','¼','½','¾'][f] || '';
     return (neg ? '−' : '') + (w === 0 && fr ? fr : w + fr);
   }
-  const pl = x => Math.abs(x - 1) < EPS ? 'pour' : 'pours';
-  function nameOf(p){
-    const d = byK[p.k];
-    if (p.k === 'social') return 'Social pour';
-    if (d && d.name) return d.name;  // legacy drink entry
-    return `${fmt(p.amt)} ${pl(p.amt)}`;
-  }
+  const pl = x => Math.abs(Math.abs(x) - 1) < EPS ? 'pour' : 'pours';
   function when(ms){
     const d = new Date(ms), n = new Date(now());
     const time = d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
     const day0 = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
-    const dd = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() - day0) / 864e5);
+    const dd = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() - day0) / DAY);
     if (dd === 0) return 'today ' + time;
     if (dd === 1) return 'tomorrow ' + time;
     if (dd === -1) return 'yesterday ' + time;
     return d.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'}) + ' ' + time;
   }
   function toInput(ms){ const d = new Date(ms - new Date(ms).getTimezoneOffset()*6e4); return d.toISOString().slice(0,16); }
+  function nameOf(p){ const d = byK[p.k]; if (d && d.name) return d.name; return `${fmt(p.amt)} ${pl(p.amt)}`; }
+  function standing(bal){                   // one sentence about where the balance sits
+    if (bal < -S.limit - EPS){ const z = reachAt(0); return `You're ${fmt(-bal - S.limit)} past your borrow limit. Back to zero ${when(z)}.`; }
+    if (bal < -EPS){ const z = reachAt(0); return `You've borrowed ${fmt(-bal)}. Back to zero ${when(z)}.`; }
+    return `You have ${fmt(bal)} in the bank.`;
+  }
 
-  // Actions
-  function clearSample(){ if (S.sample){ S.pulls = S.pulls.filter(p => !p.sample); S.sample = false; } }
-  function pull(k){
+  // ---- Actions ----
+  const $ = id => document.getElementById(id);
+  function clearSample(){ if (S.sample){ S = fresh(); } }
+  function pour(k){
     const d = byK[k];
-    const before = available();
-    if (before + EPS < d.amt){ showNo(d, before); return; }
+    const bal = balance();
+    if (bal - d.amt < -S.limit - EPS){ showNo(d, bal); return; }
     if (S.sample) clearSample();
-    const p = {id: uid(), t: now(), k, amt: d.amt};
+    const t = now();
+    const p = {id: uid(), t, c: t, k, amt: d.amt};
     S.pulls.push(p); lastPullId = p.id; save();
     closePicker();
-    showOk(p, available());
-    render();
-  }
-  function pullSocial(){
-    if (socialsLeft() <= 0){
-      const v = $('verdict'); v.className = 'verdict no'; v.hidden = false;
-      const nxt = socialsOut()[0];
-      v.innerHTML = `<div class="head">No social pours left</div>
-        <p>You've had ${SOCIAL_LIMIT} in the last seven days.</p>
-        <p class="hint">The next one comes back ${when(returnAt(nxt.t))}.</p>`;
-      return;
-    }
-    if (S.sample) clearSample();
-    const p = {id: uid(), t: now(), k: 'social', amt: 0};
-    S.pulls.push(p); lastPullId = p.id; save();
-    closePicker();
-    showOk(p, available());
-    render();
-  }
-  function showOk(p, left){
-    const v = $('verdict');
-    v.className = 'verdict ok'; v.hidden = false;
-    const social = p.k === 'social';
-    const sl = socialsLeft();
-    v.innerHTML = social
-      ? `<div class="head">Social pour logged</div>
-         <p>No ticket used. ${sl} of ${SOCIAL_LIMIT} social pours left this week.</p>
-         <div class="row"><span class="hint">Comes back ${when(returnAt(p.t))}</span><button class="link" id="undo" type="button">Undo</button></div>`
-      : `<div class="head">Ticket granted</div>
-         <p>${fmt(p.amt)} ${pl(p.amt)}. You have <b>${fmt(left)} ${pl(left)}</b> left.</p>
-         <div class="row"><span class="hint">Returns ${when(returnAt(p.t))}</span><button class="link" id="undo" type="button">Undo</button></div>`;
+    const v = $('verdict'); v.className = 'verdict ok'; v.hidden = false;
+    v.innerHTML = `<div class="head">Poured</div><p>${fmt(d.amt)} ${pl(d.amt)}. ${standing(balance())}</p>
+      <div class="row"><span></span><button class="link" id="undo" type="button">Undo</button></div>`;
     $('undo').onclick = () => { S.pulls = S.pulls.filter(x => x.id !== lastPullId); save(); v.hidden = true; render(); };
+    render();
   }
-  function showNo(d, left){
-    const v = $('verdict');
-    v.className = 'verdict no'; v.hidden = false;
+  function showNo(d, bal){
+    const v = $('verdict'); v.className = 'verdict no'; v.hidden = false;
+    const room = bal + S.limit;
+    const fit = TIERS.filter(x => x.amt <= room + EPS).sort((a, b) => b.amt - a.amt)[0];
     const at = fitsAt(d.amt);
-    const fit = TIERS.filter(x => x.amt <= left + EPS).sort((a,b) => b.amt - a.amt)[0];
-    let msg = `<div class="head">No ticket</div>
-      <p>That takes ${fmt(d.amt)} ${pl(d.amt)}. You have ${fmt(Math.max(left,0))} left.</p>`;
-    if (fit) msg += `<p>A ${fmt(fit.amt)} pour fits now.</p>`;
-    msg += at ? `<p class="hint">${fmt(d.amt)} ${pl(d.amt)} fits again ${when(at)}.</p>`
-              : `<p class="hint">That's more than your whole weekly allowance.</p>`;
-    v.innerHTML = msg;
+    let m = `<div class="head">No pour</div><p>That takes ${fmt(d.amt)}. ${bal < -EPS ? `You've borrowed ${fmt(-bal)} of your ${S.limit}.` : `You have ${fmt(bal)} in the bank and can borrow ${S.limit}.`}</p>`;
+    if (fit) m += `<p>A ${fmt(fit.amt)} pour fits now.</p>`;
+    m += at ? `<p class="hint">${fmt(d.amt)} ${pl(d.amt)} fits again ${when(at)}.</p>` : `<p class="hint">That's more than your cap and borrow limit allow together.</p>`;
+    v.innerHTML = m;
   }
-  function schedule(){
-    const out = active(), n = new Date(now());
-    const base = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-    const rows = [];
-    for (let i = 0; i <= 7; i++){
-      const day = new Date(base); day.setDate(base.getDate() + i);
-      const items = out.filter(p => { const r = new Date(returnAt(p.t)); return r.getFullYear() === day.getFullYear() && r.getMonth() === day.getMonth() && r.getDate() === day.getDate(); });
-      if (i === 0 && !items.length) continue;  // nothing left to come back today
-      const amt = items.reduce((s,p) => s + p.amt, 0), soc = items.filter(p => p.k === 'social').length;
-      const label = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : day.toLocaleDateString([], {weekday:'long'});
-      const parts = [];
-      if (amt > EPS) parts.push(fmt(amt));
-      if (soc) parts.push(`${soc} social`);
-      rows.push(`<li><span>${label} <span class="hint">${day.toLocaleDateString([], {month:'short', day:'numeric'})}</span></span><span class="q${parts.length ? '' : ' zero'}">${parts.join(' · ') || '—'}</span></li>`);
+
+  // ---- Render ----
+  function renderLine(bal){
+    const lo = -S.limit, hi = S.cap, span = Math.max(hi - lo, 1);
+    const pos = v => ((Math.min(hi, Math.max(lo, v)) - lo) / span) * 100;
+    const z = pos(0), b = pos(bal);
+    let h = `<div class="track"></div>`;
+    if (Math.abs(bal) > EPS) h += `<div class="fill ${bal > 0 ? 'pos' : 'neg'}" style="left:${Math.min(z, b)}%;width:${Math.abs(b - z)}%"></div>`;
+    for (let v = lo; v <= hi; v++){
+      h += `<div class="tick" style="left:${pos(v)}%"></div><div class="tl${v === 0 ? ' z' : ''}" style="left:${pos(v)}%">${v < 0 ? '−' + (-v) : v}</div>`;
     }
-    rows.push('<li class="note">Tickets come back at 5 PM. Assumes no new pours.</li>');
+    h += `<div class="zero" style="left:${z}%"></div><div class="dot${bal < lo - EPS ? ' past' : ''}" style="left:${b}%"></div>`;
+    $('line').innerHTML = h;
+    $('endL').textContent = `Borrow limit ${S.limit}`;
+    $('endR').textContent = `Savings cap ${S.cap}`;
+  }
+  function weekView(){
+    const rows = projection(7).map(r => {
+      const d = new Date(r.t), n = new Date(now());
+      const dd = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / DAY);
+      const label = dd === 0 ? 'Today' : dd === 1 ? 'Tomorrow' : d.toLocaleDateString([], {weekday:'long'});
+      const add = r.add > EPS ? `+${fmt(r.add)}` : 'full';
+      return `<li><span>${label} <span class="hint">${d.toLocaleDateString([], {month:'short', day:'numeric'})}</span></span><span class="q">${add} → ${fmt(r.bal)}</span></li>`;
+    });
+    rows.push('<li class="note">Refills arrive at 5 PM. Assumes no new pours.</li>');
     return rows.join('');
   }
-
-  // Render
-  const $ = id => document.getElementById(id);
   function render(){
-    const a = available(), act = active();
+    const bal = balance();
     $('nowLbl').textContent = new Date(now()).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'});
     $('sampleBanner').hidden = !S.sample;
     $('clockBanner').hidden = !S.offset;
     if (S.offset){ const h = Math.round(S.offset/36e5); $('clockBanner').textContent = `Test clock is ${Math.floor(h/24)}d ${h%24}h ahead of real time.`; }
 
-    const over = a < -EPS;
-    const n = $('availN'); n.textContent = fmt(over ? -a : a); n.classList.toggle('neg', over);
-    $('availLbl').textContent = over ? `${pl(-a)} over` : `${pl(a)} left`;
-    const back = over ? fitsAt(0) : null;
-    $('availOf').textContent = over && back ? `of ${S.budget} in any 7 days · back within your allowance ${when(back)}` : `of ${S.budget} in any 7 days`;
-    const nx = act.find(p => p.amt > EPS);
-    if (nx){
-      const at = returnAt(nx.t);
-      const amt = act.filter(p => returnAt(p.t) === at).reduce((s,p) => s + p.amt, 0);
-      const open = !$('sched').hidden;
-      $('nextLbl').innerHTML = `<button class="nextbtn" id="nextBtn" type="button" aria-expanded="${open}" aria-controls="sched">Next return: <b>${fmt(amt)} ${pl(amt)}</b> ${when(at)} · ${open ? 'hide' : 'see the week'}</button>`;
-      $('nextBtn').onclick = () => { $('sched').hidden = !$('sched').hidden; render(); };
-      if (open) $('sched').innerHTML = schedule();
-    } else {
-      $('nextLbl').textContent = 'Your full allowance is available.';
-      $('sched').hidden = true;
-    }
-    const sl = socialsLeft();
-    $('socialSub').textContent = sl > 0 ? `No ticket · ${sl} of ${SOCIAL_LIMIT} left this week` : `None left · next back ${when(returnAt(socialsOut()[0].t))}`;
-    $('socialBtn').classList.toggle('spent', sl <= 0);
+    const neg = bal < -EPS;
+    const n = $('balN'); n.textContent = fmt(Math.abs(bal)); n.classList.toggle('neg', neg);
+    $('balLbl').textContent = neg ? 'borrowed' : 'in the bank';
+    if (bal < -S.limit - EPS) $('balSub').textContent = standing(bal);
+    else if (neg) $('balSub').textContent = `Back to zero ${when(reachAt(0))}`;
+    else $('balSub').textContent = bal >= S.cap - EPS ? 'Bank is full' : `Room to save ${fmt(S.cap - bal)} more`;
+    renderLine(bal);
 
-    const roll = $('roll'); roll.innerHTML = '';
-    for (let i = 0; i < S.budget; i++){
-      const f = Math.max(0, Math.min(1, a - i));
-      const el = document.createElement('div');
-      el.className = 'tk' + (f >= 1 ? ' full' : f > 0 ? ' part' : '');
-      el.style.setProperty('--f', f);
-      el.innerHTML = `<span>No.${String(i+1).padStart(3,'0')}</span>`;
-      roll.appendChild(el);
-    }
+    const nx = projection(7).find(r => r.add > EPS);
+    const open = !$('sched').hidden;
+    const head = nx ? `Next refill: <b>+${fmt(nx.add)}</b> ${when(nx.t)}` : `Bank is full. Refills resume after your next pour.`;
+    $('nextLbl').innerHTML = `<button class="nextbtn" id="nextBtn" type="button" aria-expanded="${open}" aria-controls="sched">${head} · ${open ? 'hide' : 'see the week'}</button>`;
+    $('nextBtn').onclick = () => { $('sched').hidden = !$('sched').hidden; render(); };
+    if (open) $('sched').innerHTML = weekView();
 
+    const room = bal + S.limit;
     $('picker').innerHTML = TIERS.map(d =>
-      `<button class="drink tier${d.amt > a + EPS ? ' nofit' : ''}" type="button" data-k="${d.k}"><span class="amtbig">${fmt(d.amt)}</span><span class="ex">e.g. ${d.ex}</span></button>`).join('');
+      `<button class="tier${d.amt > room + EPS ? ' nofit' : ''}" type="button" data-k="${d.k}"><span class="amtbig">${fmt(d.amt)}</span><span class="ex">e.g. ${d.ex}</span></button>`).join('');
 
-    const row = (p, past) => `<li>
-      <span class="amt">${fmt(p.amt)}</span>
-      <span class="what">${nameOf(p)}${p.late ? '<span class="tag">logged</span>' : ''}${p.sample ? '<span class="tag">sample</span>' : ''}</span>
-      ${past ? '' : `<button class="x${armed === p.id ? ' arm' : ''}" type="button" data-del="${p.id}">${armed === p.id ? 'Remove?' : 'Remove'}</button>`}
-      <span class="when mono">${when(p.t)} → ${past ? 'returned' : 'back'} ${when(returnAt(p.t))}</span></li>`;
-    $('active').innerHTML = act.length ? act.slice().reverse().map(p => row(p, false)).join('') : '<li><p class="empty">Nothing out. Every ticket is on the roll.</p></li>';
-
-    const n2 = now();
-    const past = S.pulls.filter(p => returnAt(p.t) <= n2 && returnAt(p.t) > n2 - 14*864e5).sort((a,b) => b.t - a.t);
-    $('pastCard').hidden = !past.length;
-    $('past').innerHTML = past.map(p => row(p, true)).join('');
+    const since = now() - 14*DAY;
+    const recent = S.pulls.filter(p => p.t > since && p.t <= now()).sort((a, b) => b.t - a.t);
+    $('history').innerHTML = recent.length ? recent.map(p => {
+      const removable = counts(p);
+      return `<li><span class="amt">${fmt(p.amt)}</span>
+        <span class="what">${nameOf(p)}${p.late ? '<span class="tag">logged</span>' : ''}${p.sample ? '<span class="tag">sample</span>' : ''}</span>
+        ${removable ? `<button class="x${armed === p.id ? ' arm' : ''}" type="button" data-del="${p.id}">${armed === p.id ? 'Remove?' : 'Remove'}</button>` : '<span></span>'}
+        <span class="when mono">${when(p.t)}</span></li>`;
+    }).join('') : '<li><p class="empty">No pours in the last two weeks.</p></li>';
 
     $('budOut').textContent = S.budget;
-    $('budUnits').textContent = `≈ ${(S.budget*1.95).toFixed(1)} UK units`;
+    $('budHint').textContent = `${fmt(rate())} ${pl(rate())} a day · ≈ ${(S.budget*1.95).toFixed(1)} UK units a week`;
+    $('capOut').textContent = S.cap;
+    $('limOut').textContent = S.limit;
   }
+  function closePicker(){ $('picker').hidden = true; $('pourBtn').setAttribute('aria-expanded','false'); }
 
-  function closePicker(){ $('picker').hidden = true; $('pullOne').setAttribute('aria-expanded','false'); }
-
-  // Wiring
-  $('pullOne').onclick = () => {
+  // ---- Wiring ----
+  $('pourBtn').onclick = () => {
     const open = $('picker').hidden; $('picker').hidden = !open;
-    $('pullOne').setAttribute('aria-expanded', String(open));
+    $('pourBtn').setAttribute('aria-expanded', String(open));
     if (open) $('verdict').hidden = true;
   };
-  $('socialBtn').onclick = pullSocial;
-  $('picker').onclick = e => { const b = e.target.closest('[data-k]'); if (b) pull(b.dataset.k); };
-  $('active').onclick = e => {
+  $('picker').onclick = e => { const b = e.target.closest('[data-k]'); if (b) pour(b.dataset.k); };
+  $('history').onclick = e => {
     const b = e.target.closest('[data-del]'); if (!b) return;
     if (armed === b.dataset.del){ S.pulls = S.pulls.filter(p => p.id !== armed); armed = null; save(); }
     else { armed = b.dataset.del; setTimeout(() => { if (armed === b.dataset.del){ armed = null; render(); } }, 4000); }
@@ -513,7 +506,7 @@ details[open] summary{margin-bottom:10px}
   };
   $('startFresh').onclick = () => { clearSample(); save(); $('verdict').hidden = true; render(); };
 
-  $('lateDrink').innerHTML = TIERS.map(d => `<option value="${d.k}">${fmt(d.amt)} ${pl(d.amt)} (e.g. ${d.ex})</option>`).join('') + `<option value="social">Social pour (no ticket)</option>`;
+  $('lateDrink').innerHTML = TIERS.map(d => `<option value="${d.k}">${fmt(d.amt)} ${pl(d.amt)} (e.g. ${d.ex})</option>`).join('');
   $('lateBox').addEventListener('toggle', () => { const w = $('lateWhen'); w.value = toInput(now() - 36e5); w.max = toInput(now()); });
   $('lateForm').onsubmit = e => {
     e.preventDefault();
@@ -522,35 +515,37 @@ details[open] summary{margin-bottom:10px}
     if (!t || t > now()){ v.className = 'verdict no'; v.innerHTML = '<div class="head">Check the time</div><p>Pick a time in the past.</p>'; return; }
     if (S.sample) clearSample();
     const d = byK[$('lateDrink').value];
-    S.pulls.push({id: uid(), t, k: d.k, amt: d.amt, late: true}); save();
-    const a = available();
+    S.pulls.push({id: uid(), t, c: now(), k: d.k, amt: d.amt, late: true}); save();
     v.className = 'verdict ok';
-    let tail;
-    if (returnAt(t) <= now()) tail = 'That was more than 7 days ago, so it no longer counts.';
-    else if (a < -EPS){ const back = fitsAt(0); tail = `You're <b>${fmt(-a)} ${pl(-a)}</b> over. You're back within your allowance ${when(back)}.`; }
-    else tail = `You have <b>${fmt(a)} ${pl(a)}</b> left.`;
-    v.innerHTML = `<div class="head">Logged</div><p>${nameOf({k: d.k, amt: d.amt})} at ${when(t)}. ${tail}</p>`;
+    v.innerHTML = `<div class="head">Logged</div><p>${fmt(d.amt)} ${pl(d.amt)} at ${when(t)}. ${standing(balance())}</p>`;
     $('lateBox').open = false; render();
   };
 
-  $('budDown').onclick = () => { S.budget = Math.max(1, S.budget - 1); save(); render(); };
-  $('budUp').onclick = () => { S.budget = Math.min(28, S.budget + 1); save(); render(); };
-  $('valTable').innerHTML = TIERS.map(d => `<tr><td>e.g. ${d.ex}</td><td>${fmt(d.amt)}</td></tr>`).join('') + `<tr><td>Social pour, ${SOCIAL_LIMIT} per week</td><td>0</td></tr>`;
+  // Settings: rebase first, so a change never rewrites the past.
+  const LIMITS = {budget:[1, 28], cap:[0, 14], limit:[0, 14]};
+  document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
+    const [key, d] = b.dataset.step.split(':'); const [lo, hi] = LIMITS[key];
+    const next = Math.min(hi, Math.max(lo, S[key] + Number(d)));
+    if (next === S[key]) return;
+    S.base = {t: now(), bal: balance()};
+    S[key] = next; save(); render();
+  });
+  $('valTable').innerHTML = TIERS.map(d => `<tr><td>e.g. ${d.ex}</td><td>${fmt(d.amt)}</td></tr>`).join('');
   document.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => { S.offset = (S.offset||0) + Number(b.dataset.skip); save(); render(); });
   $('clockReset').onclick = () => { S.offset = 0; save(); render(); };
   let wipeArmed = false;
   $('wipe').onclick = () => {
     if (!wipeArmed){ wipeArmed = true; $('wipe').textContent = 'Tap again to erase'; setTimeout(() => { wipeArmed = false; $('wipe').textContent = 'Erase all history'; }, 4000); return; }
-    S = {budget: S.budget, offset: 0, sample: false, pulls: []}; save(); wipeArmed = false;
+    S.offset = 0; S = fresh(); save(); wipeArmed = false;
     $('wipe').textContent = 'Erase all history'; $('verdict').hidden = true; render();
   };
 
-  // Backup
+  // ---- Backup ----
   const msg = t => { const m = $('backupMsg'); m.textContent = t; m.hidden = false; };
   $('exportBtn').onclick = async () => {
     const stamp = new Date().toISOString().slice(0,10);
     const name = `drink-tickets-${stamp}.json`;
-    const blob = new Blob([JSON.stringify({app:'drink-tickets', v:1, saved:new Date().toISOString(), state:S}, null, 2)], {type:'application/json'});
+    const blob = new Blob([JSON.stringify({app:'drink-tickets', v:5, saved:new Date().toISOString(), state:S}, null, 2)], {type:'application/json'});
     try{
       const file = new File([blob], name, {type:'application/json'});
       if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:name}); msg('Backup ready. Save it to Files.'); return; }
@@ -568,12 +563,14 @@ details[open] summary{margin-bottom:10px}
       if (!st || !Array.isArray(st.pulls) || typeof st.budget !== 'number') throw new Error('shape');
       // Keep every entry exactly as saved, including its pour amount.
       st.pulls = st.pulls.filter(p => p && typeof p.t === 'number' && typeof p.amt === 'number' && p.amt >= 0);
-      S = {budget: Math.min(28, Math.max(1, Math.round(st.budget))), offset: 0, sample: false, pulls: st.pulls};
-      save(); render(); msg(`Restored ${S.pulls.length} entries.`);
+      st.budget = Math.min(28, Math.max(1, Math.round(st.budget))); st.offset = 0; st.sample = false;
+      if (st.model === 'refill' && !(st.base && typeof st.base.t === 'number' && typeof st.base.bal === 'number')) delete st.model;
+      migrate(st);  // an older backup starts the refill model from today
+      S = st; save(); render(); msg(`Restored ${S.pulls.length} entries.`);
     }catch(err){ msg('That file is not a Drink Tickets backup.'); }
   };
 
-  // Offline support and storage
+  // ---- Offline support and storage ----
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
 
